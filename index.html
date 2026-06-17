@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>簡化版換裝遊戲</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="game-header" aria-label="賽博龐克 HUD 控制列">
+      <div class="brand-block">
+        <p class="eyebrow">CYBER WARDROBE SYSTEM</p>
+        <h1 class="brand-title">NEON DOLL</h1>
+        <p class="brand-subtitle">[ Dress-Up Protocol ]</p>
+      </div>
+
+      <section class="scene-switcher" aria-label="場景切換區">
+        <div class="section-title">
+          <span>SCENE SELECT</span>
+        </div>
+        <div class="scene-list" id="sceneList"></div>
+      </section>
+
+      <button class="ghost-button" id="resetButton" type="button">重置</button>
+    </header>
+
+    <main class="game-shell" aria-label="換裝遊戲主畫面">
+      <section class="scene-panel" aria-label="角色展示區">
+        <div class="stage" id="stage">
+          <div class="background-layer" aria-label="背景圖層"></div>
+
+          <div class="character-layer" id="characterLayer" aria-label="角色圖層容器">
+            <div class="character-stage" aria-label="固定人物與服裝圖層">
+              <img
+                class="stage-image character-image"
+                id="characterImage"
+                src="assets/character/girl.png"
+                alt="固定人物"
+                draggable="false"
+              >
+              <img class="stage-image outfit-image" id="layerShoes" data-layer="shoes" alt="鞋子圖層" draggable="false">
+              <img class="stage-image outfit-image" id="layerPants" data-layer="pants" alt="褲子圖層" draggable="false">
+              <img class="stage-image outfit-image" id="layerTop" data-layer="top" alt="上衣圖層" draggable="false">
+              <img class="stage-image outfit-image" id="layerJacket" data-layer="jacket" alt="外套圖層" draggable="false">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-panel" aria-label="換裝控制台">
+        <div class="panel-heading">
+          <p class="eyebrow">LOADOUT TERMINAL</p>
+          <h2>服裝選擇</h2>
+        </div>
+
+        <section class="category-controls" aria-label="分類按鈕區">
+          <nav class="tabs" id="categoryTabs" aria-label="分類"></nav>
+        </section>
+
+        <section class="option-controls" aria-label="選項按鈕區">
+          <div class="item-grid" id="itemGrid" aria-label="可選服裝"></div>
+        </section>
+
+        <section class="current-status" aria-label="目前狀態文字">
+          <div class="status-readout">
+            <span id="sceneName">背景載入中</span>
+            <span id="outfitName">服裝載入中</span>
+          </div>
+        </section>
+
+        <section class="error-panel" id="errorPanel" aria-label="錯誤提示區" hidden>
+          <p id="errorMessage" role="alert"></p>
+        </section>
+      </aside>
+    </main>
+
+    <script src="data/items.js"></script>
+    <script src="data/scenes.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
